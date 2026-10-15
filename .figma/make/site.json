@@ -1,0 +1,10 @@
+{
+  "description": "An AI-powered mobile app for adults to assess diabetes risk, track health metrics, and connect with wearables, promoting informed health management.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
