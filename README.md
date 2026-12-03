@@ -22,7 +22,6 @@ GlucoWise supports:
 ### What it does NOT do (yet)
 
 - ❌ Real diabetes risk prediction (requires a validated ML model)
-- ❌ Native mobile app (currently a web prototype)
 - ❌ Live wearable data sync (requires React Native + native APIs)
 
 ---
