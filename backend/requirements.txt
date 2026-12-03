@@ -1,0 +1,25 @@
+# Core FastAPI & Validation
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+
+# Semantic Knowledge Layer (OWL 2 DL & SWRL)
+rdflib>=7.1.0
+
+# AI & Prediction Engines
+google-genai>=0.1.1
+numpy>=1.26.0
+
+# Security, Environment & HTTP
+python-dotenv>=1.0.1
+pyjwt[crypto]>=2.9.0
+httpx>=0.28.0
+
+# Testing
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+
+# Optional Native Extensions (Pre-compiled wheels or HermiT reasoner)
+# owlready2>=0.46
+# scikit-learn>=1.5.0

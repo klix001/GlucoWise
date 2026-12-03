@@ -1,0 +1,15 @@
+{
+  "age": 58,
+  "sex": "female",
+  "bmi": 31.4,
+  "fasting_blood_glucose": 142.0,
+  "systolic_bp": 138.0,
+  "diastolic_bp": 88.0,
+  "hba1c": 7.4,
+  "activity_level": "Sedentary",
+  "diet_score": 8,
+  "smoking_status": "never",
+  "family_history": true,
+  "polyuria": true,
+  "polydipsia": true
+}

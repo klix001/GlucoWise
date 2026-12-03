@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Your GlucoWise Password</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .wrapper {
+      max-width: 540px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .header {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      padding: 32px 28px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #ccfbf1;
+      font-weight: 500;
+    }
+    .content {
+      padding: 32px 28px;
+    }
+    .content h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .content p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+    .otp-card {
+      background: #f0fdfa;
+      border: 2px dashed #0d9488;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+    .otp-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0d9488;
+      margin-bottom: 8px;
+    }
+    .otp-code {
+      font-family: "SF Mono", Monaco, Consolas, "Courier New", monospace;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #0f766e;
+      margin: 0;
+    }
+    .otp-subtext {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+    .button-container {
+      text-align: center;
+      margin: 24px 0 16px;
+    }
+    .btn {
+      display: inline-block;
+      background: #0d9488;
+      color: #ffffff !important;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .footer {
+      background: #f8fafc;
+      padding: 20px 28px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .footer a {
+      color: #0d9488;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Header -->
+    <div class="header">
+      <h1>GlucoWise</h1>
+      <p>Personal Health Screening & Clinical Monitoring</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <h2>Reset your GlucoWise password</h2>
+      <p>We received a request to reset your password. Use the 6-digit verification code below to set a new password directly in the GlucoWise app:</p>
+
+      <!-- 6-digit Code Box -->
+      <div class="otp-card">
+        <div class="otp-label">Your 6-Digit Reset Code</div>
+        <div class="otp-code">{{ .Token }}</div>
+        <p class="otp-subtext">Enter this code in the app. Valid for 60 minutes.</p>
+      </div>
+
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 8px;">
+        Alternatively, you can follow this direct link to choose your new password:
+      </p>
+
+      <div class="button-container">
+        <a href="{{ .ConfirmationURL }}" class="btn">Reset Password Directly</a>
+      </div>
+
+      <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
+        If you didn't request a password reset, you can safely ignore this email. Your health data remains secure and encrypted.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      GlucoWise Healthcare Platform · Clinical-grade diabetes and metabolic awareness.<br>
+      Protected by 256-bit encryption & strict clinical privacy standards.
+    </div>
+  </div>
+</body>
+</html>
+

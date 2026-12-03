@@ -1,0 +1,11 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dbt: <http://www.semanticweb.org/yabatech/diabetes#>
+
+# CQ 4: Which patients have both family history and age >= 40?
+SELECT DISTINCT ?patient ?age ?familyHistory
+WHERE {
+    ?patient dbt:familyHistory ?familyHistory .
+    ?patient dbt:age ?age .
+    FILTER (?familyHistory = true && ?age >= 40)
+}
+ORDER BY DESC(?age)

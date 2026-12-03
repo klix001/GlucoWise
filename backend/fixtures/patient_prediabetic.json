@@ -1,0 +1,15 @@
+{
+  "age": 45,
+  "sex": "male",
+  "bmi": 26.8,
+  "fasting_blood_glucose": 112.0,
+  "systolic_bp": 125.0,
+  "diastolic_bp": 82.0,
+  "hba1c": 5.8,
+  "activity_level": "Light",
+  "diet_score": 5,
+  "smoking_status": "never",
+  "family_history": false,
+  "polyuria": false,
+  "polydipsia": false
+}

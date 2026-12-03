@@ -1,0 +1,16 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dbt: <http://www.semanticweb.org/yabatech/diabetes#>
+
+# CQ 5: Which patients are symptomatic hyperglycemic?
+SELECT DISTINCT ?patient ?polyuria ?polydipsia
+WHERE {
+    { ?patient rdf:type dbt:SymptomaticHyperglycemia }
+    UNION
+    {
+        ?patient dbt:polyuria true .
+        ?patient dbt:polydipsia true .
+    }
+    OPTIONAL { ?patient dbt:polyuria ?polyuria } .
+    OPTIONAL { ?patient dbt:polydipsia ?polydipsia } .
+}
+ORDER BY ?patient

@@ -1,0 +1,13 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dbt: <http://www.semanticweb.org/yabatech/diabetes#>
+
+# CQ 2: Which patients are PrediabeticState but not DiabeticRange?
+SELECT DISTINCT ?patient ?fbs
+WHERE {
+    ?patient rdf:type dbt:PrediabeticState .
+    OPTIONAL { ?patient dbt:fastingBloodGlucoseValue ?fbs } .
+    FILTER NOT EXISTS {
+        ?patient rdf:type dbt:DiabeticRange .
+    }
+}
+ORDER BY ?patient

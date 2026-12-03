@@ -1,0 +1,311 @@
+@prefix : <http://www.semanticweb.org/yabatech/diabetes#> .
+@prefix dbt: <http://www.semanticweb.org/yabatech/diabetes#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@base <http://www.semanticweb.org/yabatech/diabetes> .
+
+<http://www.semanticweb.org/yabatech/diabetes> rdf:type owl:Ontology ;
+    rdfs:label "YabaTech Diabetes Prediction and Clinical Screening Ontology"@en ;
+    rdfs:comment "OWL 2 DL Ontology with SWRL reasoning rules for clinical diabetes risk stratifications, grounded screening guidelines, and clinical recommendation triggering."@en ;
+    owl:versionInfo "2.0.0" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+dbt:hasDemographicProfile rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Person ;
+    rdfs:label "has demographic profile" .
+
+dbt:hasClinicalMeasurement rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:ClinicalMeasurement ;
+    rdfs:label "has clinical measurement" .
+
+dbt:hasLifestyleFactor rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:LifestyleFactor ;
+    rdfs:label "has lifestyle factor" .
+
+dbt:hasSymptom rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:Symptom ;
+    rdfs:label "has symptom" .
+
+dbt:hasMedicalHistory rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:MedicalHistory ;
+    rdfs:label "has medical history" .
+
+dbt:hasRiskFactor rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:RiskFactor ;
+    rdfs:label "has risk factor" .
+
+dbt:hasRiskCategory rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:RiskCategory ;
+    rdfs:label "has risk category" .
+
+dbt:triggersPrediction rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:label "triggers prediction engine" .
+
+dbt:recommendedAction rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:Recommendation ;
+    rdfs:label "recommended action" .
+
+dbt:derivedFrom rdf:type owl:ObjectProperty ;
+    rdfs:label "derived from" .
+
+dbt:hasExplanation rdf:type owl:ObjectProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range dbt:Explanation ;
+    rdfs:label "has clinical explanation" .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+dbt:age rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Person ;
+    rdfs:range xsd:integer ;
+    rdfs:label "age in years" .
+
+dbt:sex rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "sex at birth" .
+
+dbt:bmiValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:float ;
+    rdfs:label "body mass index value (kg/m2)" .
+
+dbt:fastingBloodGlucoseValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:float ;
+    rdfs:label "fasting blood sugar (mg/dL)" .
+
+dbt:systolicBPValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:float ;
+    rdfs:label "systolic blood pressure (mmHg)" .
+
+dbt:diastolicBPValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:float ;
+    rdfs:label "diastolic blood pressure (mmHg)" .
+
+dbt:hba1cValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:float ;
+    rdfs:label "HbA1c percentage value" .
+
+dbt:activityLevel rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "physical activity level" .
+
+dbt:dietScore rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:integer ;
+    rdfs:label "dietary risk habit score" .
+
+dbt:smokingStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "smoking status" .
+
+dbt:familyHistory rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "family history of diabetes" .
+
+dbt:polyuria rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "polyuria symptom" .
+
+dbt:polydipsia rdf:type owl:DatatypeProperty ;
+    rdfs:domain dbt:Patient ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "polydipsia symptom" .
+
+#################################################################
+#    Classes
+#################################################################
+
+dbt:Person rdf:type owl:Class ;
+    rdfs:label "Person" .
+
+dbt:Patient rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Person ;
+    rdfs:label "Patient" .
+
+dbt:RiskFactor rdf:type owl:Class ;
+    rdfs:label "Risk Factor" .
+
+dbt:ModifiableRiskFactor rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskFactor ;
+    rdfs:label "Modifiable Risk Factor" .
+
+dbt:NonModifiableRiskFactor rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskFactor ;
+    rdfs:label "Non-Modifiable Risk Factor" .
+
+dbt:HypertensiveRiskFactor rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ModifiableRiskFactor ;
+    rdfs:label "Hypertensive Risk Factor" .
+
+dbt:ElevatedGeneticRisk rdf:type owl:Class ;
+    rdfs:subClassOf dbt:NonModifiableRiskFactor ;
+    rdfs:label "Elevated Genetic Risk" .
+
+dbt:ClinicalMeasurement rdf:type owl:Class ;
+    rdfs:label "Clinical Measurement" .
+
+dbt:FastingBloodGlucose rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "Fasting Blood Glucose" .
+
+dbt:BMI rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "BMI Measurement" .
+
+dbt:SystolicBloodPressure rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "Systolic Blood Pressure" .
+
+dbt:DiastolicBloodPressure rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "Diastolic Blood Pressure" .
+
+dbt:HbA1c rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "HbA1c Glycated Hemoglobin" .
+
+dbt:InsulinLevel rdf:type owl:Class ;
+    rdfs:subClassOf dbt:ClinicalMeasurement ;
+    rdfs:label "Serum Insulin Level" .
+
+dbt:LifestyleFactor rdf:type owl:Class ;
+    rdfs:label "Lifestyle Factor" .
+
+dbt:PhysicalActivity rdf:type owl:Class ;
+    rdfs:subClassOf dbt:LifestyleFactor ;
+    rdfs:label "Physical Activity" .
+
+dbt:DietaryHabit rdf:type owl:Class ;
+    rdfs:subClassOf dbt:LifestyleFactor ;
+    rdfs:label "Dietary Habit" .
+
+dbt:SmokingStatus rdf:type owl:Class ;
+    rdfs:subClassOf dbt:LifestyleFactor ;
+    rdfs:label "Smoking Status" .
+
+dbt:AlcoholConsumption rdf:type owl:Class ;
+    rdfs:subClassOf dbt:LifestyleFactor ;
+    rdfs:label "Alcohol Consumption" .
+
+dbt:MedicalHistory rdf:type owl:Class ;
+    rdfs:label "Medical History" .
+
+dbt:FamilyHistoryOfDiabetes rdf:type owl:Class ;
+    rdfs:subClassOf dbt:MedicalHistory ;
+    rdfs:label "Family History of Diabetes" .
+
+dbt:GestationalDiabetesHistory rdf:type owl:Class ;
+    rdfs:subClassOf dbt:MedicalHistory ;
+    rdfs:label "Gestational Diabetes History" .
+
+dbt:HypertensionHistory rdf:type owl:Class ;
+    rdfs:subClassOf dbt:MedicalHistory ;
+    rdfs:label "Hypertension History" .
+
+dbt:Symptom rdf:type owl:Class ;
+    rdfs:label "Symptom" .
+
+dbt:Polyuria rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Polyuria" .
+
+dbt:Polydipsia rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Polydipsia" .
+
+dbt:UnexplainedWeightLoss rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Unexplained Weight Loss" .
+
+dbt:Fatigue rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Fatigue" .
+
+dbt:BlurredVision rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Blurred Vision" .
+
+dbt:SymptomaticHyperglycemia rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Symptom ;
+    rdfs:label "Symptomatic Hyperglycemia" .
+
+dbt:RiskCategory rdf:type owl:Class ;
+    rdfs:label "Risk Category" .
+
+dbt:LowRisk rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskCategory ;
+    rdfs:label "Low Estimated Risk" .
+
+dbt:PrediabeticState rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskCategory ;
+    rdfs:label "Pre-Diabetic State" .
+
+dbt:HighRiskPhenotype rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskCategory ;
+    rdfs:label "High Risk Phenotype" .
+
+dbt:DiabeticRange rdf:type owl:Class ;
+    rdfs:subClassOf dbt:RiskCategory ;
+    rdfs:label "Diabetic Range Biomarker" .
+
+dbt:TriggerPrediction rdf:type owl:Class ;
+    rdfs:label "Trigger Prediction Flag" .
+
+dbt:Recommendation rdf:type owl:Class ;
+    rdfs:label "Recommendation" .
+
+dbt:LifestyleIntervention rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Recommendation ;
+    rdfs:label "Lifestyle Intervention" .
+
+dbt:ClinicalReferral rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Recommendation ;
+    rdfs:label "Clinical Referral" .
+
+dbt:MonitoringPlan rdf:type owl:Class ;
+    rdfs:subClassOf dbt:Recommendation ;
+    rdfs:label "Monitoring Plan" .
+
+dbt:Explanation rdf:type owl:Class ;
+    rdfs:label "Explanation Evidence" .
+
+#################################################################
+#    Named Individuals
+#################################################################
+
+dbt:LifestyleIntervention_Standard rdf:type dbt:LifestyleIntervention ;
+    rdfs:label "Lifestyle and Dietary Modification Program" .
+
+dbt:ClinicalReferral_Urgent rdf:type dbt:ClinicalReferral ;
+    rdfs:label "Clinical Diagnostic Laboratory Referral" .
+
+dbt:MonitoringPlan_Periodic rdf:type dbt:MonitoringPlan ;
+    rdfs:label "Bi-Annual Glycemic Monitoring Protocol" .

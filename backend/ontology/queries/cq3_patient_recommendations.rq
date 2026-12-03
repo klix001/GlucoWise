@@ -1,0 +1,11 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbt: <http://www.semanticweb.org/yabatech/diabetes#>
+
+# CQ 3: Which recommendations apply to a given patient IRI?
+SELECT ?patient ?recommendation ?label
+WHERE {
+    ?patient dbt:recommendedAction ?recommendation .
+    OPTIONAL { ?recommendation rdfs:label ?label } .
+}
+ORDER BY ?patient ?recommendation

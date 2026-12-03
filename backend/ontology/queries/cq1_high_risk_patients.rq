@@ -1,0 +1,12 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbt: <http://www.semanticweb.org/yabatech/diabetes#>
+
+# CQ 1: Which patients fall into HighRiskPhenotype?
+SELECT DISTINCT ?patient ?bmi ?activity
+WHERE {
+    ?patient rdf:type dbt:HighRiskPhenotype .
+    OPTIONAL { ?patient dbt:bmiValue ?bmi } .
+    OPTIONAL { ?patient dbt:activityLevel ?activity } .
+}
+ORDER BY ?patient

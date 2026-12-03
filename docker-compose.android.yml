@@ -1,0 +1,17 @@
+services:
+  android-emulator:
+    image: budtmo/docker-android:emulator_11.0
+    container_name: glucowise-android
+    privileged: true
+    devices:
+      - /dev/kvm:/dev/kvm
+    environment:
+      - DEVICE=Samsung Galaxy S10
+      - WEB_VNC=true
+      - EMULATOR_ADDITIONAL_ARGS=-camera-back none
+    ports:
+      - "6080:6080"
+      - "5554:5554"
+      - "5555:5555"
+    shm_size: 2gb
+    restart: unless-stopped
